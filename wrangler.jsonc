@@ -57,9 +57,9 @@
     },
     "test": {
       "name": "pigse-test",
-      "routes": [
-        { "pattern": "test.pigse.com", "custom_domain": true },
-      ],
+      // test.pigse.com abre el PIGSE nuevo (repositorio pigse): sin ruta, un deploy de aquí no se la quita.
+      "workers_dev": false,
+      "routes": [],
       "vars": {
         "API_PROXY_TARGET": "http://172-233-184-248.ip.linodeusercontent.com:8080",
       },
