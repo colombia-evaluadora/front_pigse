@@ -2,8 +2,9 @@
 # e2e-test-env.yml — smoke E2E (Playwright) contra el ambiente REAL de test.
 #
 # Es el gate antes de cualquier release a producción: correrlo a mano
-# (Actions → "E2E test env" → Run workflow) después de promover a `test` y
-# antes de tagear `v*`. Hace ESCRITURAS REALES en test (gestión documental).
+# (Actions → "E2E test env" → Run workflow) antes de tagear `v*`, con la
+# dirección que sirva esta versión (test.pigse.com ya abre el PIGSE nuevo).
+# Hace ESCRITURAS REALES en test (gestión documental).
 # Nunca apunta a producción: `playwright.config.ts` se niega a correr contra
 # un host que no sea `test.*` o localhost.
 #
@@ -22,9 +23,8 @@ on:
   workflow_dispatch:
     inputs:
       base_url:
-        description: "URL del ambiente (solo test.* o localhost)"
-        required: false
-        default: "https://test.pigse.com"
+        description: "URL que sirve esta versión (test.*, excepto test.pigse.com)"
+        required: true
 
 permissions:
   contents: read
@@ -36,7 +36,7 @@ concurrency:
 
 jobs:
   e2e:
-    name: e2e (test.pigse.com)
+    name: e2e
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

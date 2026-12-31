@@ -6,7 +6,7 @@
 #   feature/CU-xxxx → dev → test → main
 #                      │      │      │
 #                      │      │      └── tag v* → release.yml → pigse.com
-#                      │      └── deploy-test.yml → test.pigse.com (backend real)
+#                      │      └── deploy-test.yml → Worker pigse-test, sin dirección
 #                      └── ESTE workflow → dev.pigse.com (MSW, sin backend)
 #
 # ---- Qué tiene de distinto este entorno --------------------------------
