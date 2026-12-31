@@ -1,8 +1,19 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/imagenes/logo-oscuro.svg">
+  <img src="src/assets/logo.svg" alt="" width="260">
+</picture>
+
 # PIGSE (versión anterior)
+
+Front de la plataforma de la secretaría de educación que hoy está en producción: establecimientos, gestión documental y monitoreo.
 
 [![CI](https://github.com/colombia-evaluadora/front_pigse/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/colombia-evaluadora/front_pigse/actions/workflows/ci.yml?query=branch%3Adev)
 
-Front de la plataforma de la secretaría de educación que hoy está en producción: establecimientos, gestión documental y monitoreo.
+[Demo](https://dev.pigse.com) · [Empezar](#empezar) · [Ambientes](#ambientes) · [Documentación](#documentación) · [Contribuir](#contribuir)
+
+</div>
 
 > [!IMPORTANT]
 > **Estado: solo mantenimiento.** Sigue en producción en [pigse.com](https://pigse.com). Lo nuevo se construye en el repositorio [`pigse`](https://github.com/colombia-evaluadora/pigse) (privado). Aquí solo entran correcciones.
