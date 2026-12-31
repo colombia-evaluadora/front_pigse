@@ -9,7 +9,7 @@ import { defineConfig, devices } from "@playwright/test"
  * del navegador, una columna `users.username` inventada) solo se ven
  * contra el backend y la base de datos de verdad.
  *
- * Credenciales SOLO por variables de entorno (ver `e2e/env.ts` y el README).
+ * Credenciales SOLO por variables de entorno (ver `e2e/env.ts` y `docs/e2e.md`).
  */
 const baseURL = process.env.PIGSE_E2E_BASE_URL ?? "https://test.pigse.com"
 
