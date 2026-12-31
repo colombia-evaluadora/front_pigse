@@ -1,15 +1,11 @@
 # Pruebas E2E contra test
 
-> [!CAUTION]
-> `test.pigse.com` ya abre el **PIGSE nuevo** (repositorio `pigse`) y esta suite apunta ahí por defecto. No la corra sin definir `PIGSE_E2E_BASE_URL` con una dirección que sirva esta versión: hace escrituras reales.
+Suite Playwright en `e2e/` que corre contra el backend **real** de test, no contra datos simulados. Es el paso obligatorio antes de etiquetar una versión para producción.
 
-Suite Playwright en `e2e/` que corre contra el ambiente **real** de test
-(`https://test.pigse.com`, API `/api`, SSO de testv2) — no contra MSW ni
-localhost. Es el gate obligatorio antes de tagear un release a producción:
-promover a `test`, esperar el deploy y correr la suite en verde.
+> [!IMPORTANT]
+> Hace **escrituras reales** (gestión documental) y no tiene destino por defecto: hay que indicar `PIGSE_E2E_BASE_URL`. Se niega a correr contra producción y contra `test.pigse.com`, que ya abre el PIGSE nuevo.
 
-Hace **escrituras reales** en test (gestión documental). `playwright.config.ts`
-se niega a correr contra un host que no sea `test.*` o `localhost`.
+Esta versión no tiene hoy una dirección de test publicada. Para correrla, levante la aplicación en su equipo con `VITE_APP_ENABLE_API_MOCKING=inactive` y el backend de test en `VITE_APP_API_PROXY_TARGET`, y use `http://localhost:5173`.
 
 ## Qué cubre
 
@@ -35,18 +31,20 @@ cuenta SSO por correo. "Restablecer contraseña" solo se envía a correos
 | `PIGSE_TEST_USER` / `PIGSE_TEST_PASS` | sí | Administrador PIGSE (login, rutas, monitoreo, funcionarios) |
 | `PIGSE_TEST_RECTOR_USER` / `PIGSE_TEST_RECTOR_PASS` | no | Cuenta **vinculada a un establecimiento de prueba** que se pueda modificar. Gestión documental es por EE propio; sin esta cuenta se saltan las cargas |
 | `PIGSE_TEST_RESET_EMAIL` | no | Correo `@example.com` de un funcionario de prueba. Si falta, se busca uno `@example.com` en la primera página; si no hay, la prueba se salta |
-| `PIGSE_E2E_BASE_URL` | no | Default `https://test.pigse.com` |
+| `PIGSE_E2E_BASE_URL` | sí | Dirección que sirve esta versión, por ejemplo `http://localhost:5173` |
 
 ## Correr
 
 ```bash
 pnpm exec playwright install chromium   # una vez
-PIGSE_TEST_USER=... PIGSE_TEST_PASS=... pnpm test:e2e:test-env
+export PIGSE_E2E_BASE_URL=http://localhost:5173
+export PIGSE_TEST_USER=... PIGSE_TEST_PASS=...
+pnpm test:e2e:test-env                   # sin ventana
 pnpm test:e2e:test-env:headed            # viendo el navegador
 pnpm test:e2e:report                     # reporte HTML (traces/videos de fallos)
 ```
 
 En GitHub: Actions → **E2E test env** → *Run workflow*
-(`.github/workflows/e2e-test-env.yml`). Necesita los secretos del repo
+(`.github/workflows/e2e-test-env.yml`), con la dirección en `base_url` (no sirve localhost). Necesita los secretos del repo
 `PIGSE_TEST_USER` y `PIGSE_TEST_PASS` (y opcionalmente
 `PIGSE_TEST_RECTOR_USER`, `PIGSE_TEST_RECTOR_PASS`, `PIGSE_TEST_RESET_EMAIL`).

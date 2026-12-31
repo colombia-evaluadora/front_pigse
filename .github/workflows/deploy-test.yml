@@ -6,7 +6,7 @@
 #   feature/CU-xxxx → dev → test → main
 #                      │      │      │
 #                      │      │      └── tag v* → release.yml → pigse.com
-#                      │      └── ESTE workflow → test.pigse.com (backend real)
+#                      │      └── ESTE workflow → Worker pigse-test, sin dirección
 #                      └── deploy-dev.yml → dev.pigse.com (MSW, sin backend)
 #
 #   `dev`  integración. Despliega a dev.pigse.com con mocks.
