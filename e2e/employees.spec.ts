@@ -5,7 +5,7 @@ test.skip(!adminCredentials, "Faltan PIGSE_TEST_USER / PIGSE_TEST_PASS")
 
 /**
  * Funcionarios. Crear un funcionario dispara la creación/invitación de la
- * cuenta SSO por correo: no se hace desde la suite (ver README). Solo se
+ * cuenta SSO por correo: no se hace desde la suite (ver docs/e2e.md). Solo se
  * lista y se manda "restablecer contraseña" a un funcionario de PRUEBA
  * (`@example.com`, nunca un correo real).
  */

@@ -30,7 +30,7 @@ export const resetEmail = process.env.PIGSE_TEST_RESET_EMAIL?.trim() || null
 
 export function requireAdmin(): Credentials {
   if (!adminCredentials) {
-    throw new Error("Faltan PIGSE_TEST_USER / PIGSE_TEST_PASS (ver README, sección E2E).")
+    throw new Error("Faltan PIGSE_TEST_USER / PIGSE_TEST_PASS (ver docs/e2e.md).")
   }
   return adminCredentials
 }
